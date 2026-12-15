@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respiro Geometrico – prova pagina</title>
+<meta name="claude:search" content="Scheda prodotto di prova per una scultura cinetica da parete: un esagono con sei triangoli che si aprono e si chiudono lentamente, mossi da motori passo-passo e Arduino.">
+<meta name="description" content="Respiro Geometrico: sei triangoli su un esagono effetto marmo che si aprono e si richiudono lentamente, come un respiro.">
+<meta name="keywords" content="scultura cinetica, arte cinetica, esagono, triangoli, Arduino, motori passo-passo, scultura da parete">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><div class="wrap">
+  <img class="logo" src="img/logo.png" alt="FC 2026">
+  <nav aria-label="Menu">
+    <a href="index.html">Realizzazioni</a>
+    <a href="#tecnica">Come funziona</a>
+    <a href="#altre">Collezione</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap crumb"><a href="index.html">Realizzazioni</a> › Sculture cinetiche › Respiro Geometrico</div>
+
+<section class="wrap prod" id="realizzazione">
+  <div class="gal">
+    <div class="thumbs" id="thumbs" role="group" aria-label="Foto"></div>
+    <div class="stage" id="stage">
+      <div class="nav2"><button id="prev" aria-label="Foto precedente">‹</button><button id="next" aria-label="Foto successiva">›</button></div>
+    </div>
+  </div>
+  <div class="info">
+    <h1>Respiro Geometrico</h1>
+    <p class="sub">Sei triangoli che respirano</p>
+    <div class="maker"><a href="#contatti">Chiedi informazioni</a></div>
+
+    <p class="lead">Un esagono bianco venato, appeso al muro. Al centro sei triangoli neri, chiusi uno accanto all'altro. Poi, lentamente, si aprono: si separano, ruotano, si intrecciano in figure nuove e tornano a chiudersi. Il ritmo è quello di un respiro calmo.</p>
+
+    <details open>
+      <summary>L'opera</summary>
+      <p>Tutto parte da un esagono regolare: unendo il centro con i sei vertici si ottengono sei triangoli uguali. I triangoli non cambiano mai forma, ruotano soltanto. Tre girano in un senso e tre nell'altro, e da qui nasce tutta la trasformazione.</p>
+      <p>Per potersi attraversare senza toccarsi, i triangoli stanno su tre livelli diversi, uno sopra l'altro. Da davanti non si nota: si vedono solo forme che si fondono e si separano.</p>
+      <p>Il movimento è lento, senza scatti. L'idea era proprio questa: chi guarda non deve pensare ai motori, ma a qualcosa che respira.</p>
+    </details>
+    <details>
+      <summary>Misure e materiali</summary>
+      <dl>
+        <dt>Pannello</dt><dd>esagonale, effetto marmo bianco</dd>
+        <dt>Figure</dt><dd>sei triangoli neri stampati in 3D, su tre livelli</dd>
+        <dt>Movimento</dt><dd>sei motori passo-passo, uno per triangolo</dd>
+        <dt>Controllo</dt><dd>Arduino</dd>
+        <dt>Alimentazione</dt><dd>alimentatore esterno da 5 V</dd>
+        <dt>Misure</dt><dd class="todo">da inserire</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="band dark" id="tecnica">
+  <div class="wrap how">
+    <img src="img/respiro10.jpg" alt="Il telaio esagonale con i sei motori, durante la costruzione" style="border-radius:14px;width:100%;max-height:640px;object-fit:cover">
+    <div>
+      <h2>Sei motori, un solo respiro</h2>
+      <p>All'inizio il movimento doveva essere tutto meccanico, con un solo motore e una cinghia, come nel Quadro cinetico. Ma tre triangoli girano al contrario degli altri, e la trasmissione diventava troppo complicata. Così ogni triangolo ha avuto il suo motore.</p>
+      <div class="steps">
+        <div><b>1</b><span>Sei motorini passo-passo sono nascosti dietro il pannello.</span></div>
+        <div><b>2</b><span>Arduino li comanda tutti insieme e li tiene sincronizzati.</span></div>
+        <div><b>3</b><span>All'accensione ogni triangolo ritrova il suo punto di partenza.</span></div>
+        <div><b>4</b><span>Poi parte la sequenza: apertura, rotazione, chiusura. E ricomincia.</span></div>
+      </div>
+      <p class="fine">Prima del quadro finito è stato costruito un banco prova, con tutti i motori e i fili in vista, per mettere a punto i movimenti uno per uno.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band more" id="altre">
+  <div class="wrap">
+    <h2>Collezione</h2>
+    <div class="grid" id="others"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contatti">
+  <div class="wrap">
+    <h2>Informazioni e contatti</h2>
+    <p>Ogni pezzo è costruito uno alla volta. Se una realizzazione ti piace, scrivimi: ti racconto tempi, prezzo, acquisto e spedizione.</p>
+    <p class="mail">Mail: <a href="mailto:xpr240@gmail.com">xpr240@gmail.com</a></p>
+    <div class="cta"><button class="main" id="ask">Chiedi informazioni</button></div>
+    <div id="msg" role="status"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <img class="logo" src="img/logo.png" alt="FC 2026">
+  <span>Oggetti progettati e costruiti a mano. Pagina di prova, dicembre 2026.</span>
+</div></footer>
+
+<script>window.PAGE='respiro';window.MEDIA=[
+{
+"t": "vid",
+"src": "video/respiro.mp4",
+"th": "img/rg_v.jpg",
+"alt": "Video del Respiro Geometrico in movimento"
+},
+{
+"t": "vid",
+"src": "video/respiro2.mp4",
+"th": "img/respiro2_v.jpg",
+"alt": "Secondo video del Respiro Geometrico"
+},
+{
+"t": "img",
+"src": "img/respiro3.jpg",
+"th": "img/respiro3_t.jpg",
+"alt": "Respiro Geometrico appeso al muro, con i triangoli chiusi"
+},
+{
+"t": "img",
+"src": "img/respiro4.jpg",
+"th": "img/respiro4_t.jpg",
+"alt": "I triangoli che iniziano ad aprirsi"
+},
+{
+"t": "img",
+"src": "img/respiro5.jpg",
+"th": "img/respiro5_t.jpg",
+"alt": "I triangoli aperti e ruotati"
+},
+{
+"t": "img",
+"src": "img/respiro6.jpg",
+"th": "img/respiro6_t.jpg",
+"alt": "I triangoli aperti in tre gruppi"
+},
+{
+"t": "img",
+"src": "img/respiro7.jpg",
+"th": "img/respiro7_t.jpg",
+"alt": "Il pannello esagonale durante la costruzione"
+},
+{
+"t": "img",
+"src": "img/respiro8.jpg",
+"th": "img/respiro8_t.jpg",
+"alt": "Il pannello esagonale con i fori per i perni"
+},
+{
+"t": "img",
+"src": "img/respiro9.jpg",
+"th": "img/respiro9_t.jpg",
+"alt": "I motori e la struttura sul banco prova"
+},
+{
+"t": "img",
+"src": "img/respiro10.jpg",
+"th": "img/respiro10_t.jpg",
+"alt": "Il telaio esagonale con i sei motori"
+}
+];</script>
+<script src="site.js"></script>
+</body>
+</html>
