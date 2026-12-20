@@ -100,6 +100,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
 .hcard .pic:hover img{transform:scale(1.04)}
 .hcard h3{font-size:19px;margin:14px 0 6px}
 .hcard p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--mute);flex:1}
-.hcard .more{font-weight:600;color:var(--acc);text-decoration:none}
-.hcard .more:hover{text-decoration:underline}
+.hcard .more{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 26px;border-radius:999px;background:var(--acc);color:var(--accInk);font-weight:600;font-size:16px;text-decoration:none;transition:filter .2s}
+.hcard .more:hover{filter:brightness(1.1)}
+.hcard .more:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .hcard .soon{font-size:14px;color:var(--mute);font-style:italic}
