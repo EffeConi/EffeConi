@@ -15,7 +15,7 @@ const media=window.MEDIA||[];
 const th=document.getElementById('thumbs'),st=document.getElementById('stage');
 let cur=0;
 const home=document.getElementById('home');
-if(home){home.innerHTML=CAT.map(o=>`<article class="hcard"><a class="pic" href="${o.href||'#contatti'}"><img src="${o.img}" alt="${o.n}" loading="lazy"></a><h3>${o.n}</h3><p>${o.l}</p>${o.href?`<a class="more" href="${o.href}">Scopri</a>`:'<span class="soon">Scheda in preparazione</span>'}</article>`).join('')}
+if(home){home.innerHTML=CAT.map(o=>`<article class="hcard"><a class="pic" href="${o.href||'#contatti'}"><img src="${o.img}" alt="${o.n}" loading="lazy"></a><h3>${o.n}</h3><p>${o.l}</p>${o.href?`<a class="more" href="${o.href}">Più informazioni ›</a>`:'<span class="soon">Scheda in preparazione</span>'}</article>`).join('')}
 if(th){
 th.innerHTML=media.map((m,i)=>`<button aria-label="${m.alt}" aria-pressed="false" class="${m.t==='vid'?'play':''}" data-i="${i}"><img src="${m.th}" alt=""></button>`).join('');
 function show(i){
