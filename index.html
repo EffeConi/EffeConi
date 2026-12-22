@@ -6,49 +6,138 @@
 <title>Tensione, equilibrio, movimento – Realizzazioni</title>
 <meta name="description" content="Realizzazioni in legno, plexiglas e ottone: sculture cinetiche, tavolini sospesi e strutture geometriche, progettati e costruiti uno alla volta.">
 <meta name="keywords" content="sculture cinetiche, tensegrità, tavolino di design, strutture geometriche in legno, plexiglas, oggetti di design, fatto a mano">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:Archivo;src:url(font/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:only light;--fondo:#ffe3d3;--nero:#1a1430;--carta:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fondo);color:var(--nero);font:500 14px/1.2 Archivo,Arial,sans-serif;overflow-x:clip}
+main{position:relative;overflow:clip;max-width:760px;min-height:100svh;margin:auto;padding:18px 16px 0;display:flex;flex-direction:column}
+.fondo{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.fondo i{position:absolute;width:95vmax;height:95vmax;margin:-47vmax;border-radius:50%;animation:vaga 16s ease-in-out infinite alternate}
+@keyframes vaga{from{transform:translate(0,0) scale(1)}50%{transform:translate(var(--x),var(--y)) scale(1.2)}to{transform:translate(var(--y),calc(var(--x)*-1)) scale(.9)}}
+.fondo svg{position:absolute;width:clamp(120px,24vmin,230px);margin:-60px;fill:none;stroke:var(--nero);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.3;animation:nuota 30s ease-in-out infinite alternate}
+@keyframes nuota{from{transform:translate(0,0) rotate(-14deg)}to{transform:translate(var(--x),var(--y)) rotate(26deg)}}
+@keyframes sfuma{to{opacity:.45}}
+header,.opere,.sito{position:relative;z-index:1}
+h1{margin:0;font-size:min(15.2vw,112px);line-height:.88;font-weight:800;letter-spacing:-.035em}
+h1 span{display:block;width:max-content}
+h1 span:nth-child(2){margin-left:auto;margin-right:auto}
+h1 span:nth-child(3){margin-left:auto}
+header p{margin:14px 0 16px;font-size:clamp(17px,2.9vw,24px);font-weight:600}
+.opere{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.opere a{display:block;color:inherit;text-decoration:none}
+.opere img{display:block;width:100%;height:clamp(104px,27vw,205px);object-fit:cover}
+.opere .alta img{height:clamp(150px,40vw,300px)}
+.opere .larga{grid-column:span 2}
+.opere b{display:block;text-align:center;margin-top:5px;font-weight:600;font-size:clamp(13px,2.3vw,17px);line-height:1.1}
+.sito{position:sticky;z-index:2;bottom:0;margin:18px -16px 0;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:var(--nero);color:var(--carta);text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sito strong{display:block;font-size:clamp(20px,4vw,30px);font-weight:800;letter-spacing:-.015em}
+.sito small{display:block;margin-top:3px;font-size:clamp(14px,2.3vw,17px);font-weight:500}
+.sito svg{flex:none;width:44px;fill:none;stroke:var(--carta);stroke-width:5}
+a:focus-visible{outline:3px solid var(--nero);outline-offset:3px}
+.sito:focus-visible{outline-color:var(--carta);outline-offset:-6px}
+@media screen and (min-width:1000px) and (min-aspect-ratio:1/1){
+ main{--w:min(94vw,calc((100svh - 222px)/.452));max-width:none;padding:22px 0 0;align-items:center}
+ header,.opere{width:var(--w)}
+ h1{display:flex;justify-content:space-between;font-size:calc(var(--w)*.0665)}
+ h1 span:nth-child(n){margin:0}
+ header p{font-size:20px;margin:10px 0 12px}
+ .opere{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}
+ .opere img{height:auto;aspect-ratio:1.07}
+ .opere .larga img{aspect-ratio:auto;height:calc((var(--w) - 50px)/6/1.07)}
+ .opere .alta img,.opere li:nth-child(9) img{height:auto;aspect-ratio:.74}
+ .opere li:nth-child(7) img{height:calc((var(--w) - 50px)/6/.74)}
+ .opere .alta{order:1}
+ .opere li:nth-child(9){order:2}
+ .opere li:nth-child(7){order:3}
+ .opere b{font-size:min(15px,calc(var(--w)*.0132));white-space:nowrap}
+ .sito{position:relative;align-self:stretch;margin:auto 0 0;padding:14px calc((100% - var(--w))/2)}
+ .sito strong{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.fondo svg{animation:none}.fondo i{animation-name:sfuma}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{height:297mm;overflow:hidden}
+ main{width:210mm;max-width:none;height:297mm;min-height:0;padding:11mm 11mm 0;overflow:hidden;break-inside:avoid}
+ .fondo{position:absolute;width:210mm;height:297mm}
+ .fondo i{width:260mm;height:260mm;margin:-130mm}
+ .fondo :is(i,svg){animation:none;left:var(--pl)!important;top:var(--pt)!important;transform:var(--pf)}
+ .fondo svg{width:46mm;margin:-23mm}
+ h1{font-size:27mm}
+ header p{font-size:6mm;margin:4mm 0 5mm}
+ .opere{flex:1;min-height:0;grid-template:1fr 1.4fr 1fr/repeat(4,minmax(0,1fr));gap:3mm 2.5mm}
+ .opere li:nth-child(6){order:1}
+ .opere .alta{order:2}
+ .opere li:nth-child(9){order:3}
+ .opere li:is(:nth-child(7),:nth-child(8),:nth-child(10)){order:4}
+ .opere li{min-height:0}
+ .opere a{height:100%;display:flex;flex-direction:column}
+ .opere img,.opere .alta img{flex:1;height:0;min-height:0}
+ .opere b{font-size:3.8mm;white-space:nowrap;margin-top:1.2mm}
+ .sito{position:relative;margin:5mm -11mm 0;padding:5mm 11mm}
+ .sito strong{font-size:8mm}
+ .sito small{font-size:5mm}
+}
+</style>
 </head>
 <body>
-<header><div class="wrap">
-  <img class="logo" src="img/logo.png" alt="FC 2026">
-  <nav aria-label="Menu">
-    <a href="#realizzazioni" aria-current="page">Realizzazioni</a>
-    <a href="#contatti">Contatti</a>
-  </nav>
-</div></header>
-
+<div class="fondo" aria-hidden="true"></div>
 <main>
-<section class="wrap hero-home">
-  <h1>Tensione, equilibrio, movimento</h1>
-  <p class="tag">Geometrie sospese e arte cinetica</p>
-  <p>Oggetti nati dalla curiosità per le forze che non si vedono. Ci sono tavolini a tensegrità, dove il piano resta sospeso a mezz'aria, sorretto solo da corde tese al punto giusto. Ci sono sculture cinetiche che si muovono piano: due aste che oscillano e si rovesciano senza ripetere mai lo stesso gesto, otto lancette che girano in sensi opposti, sei triangoli che si aprono e si richiudono come un respiro.</p>
-  <p>E ci sono geometrie in legno che giocano con lo sguardo: cornici una dentro l'altra, quadrati che ruotano verso il centro, un cubo i cui lati non finiscono mai. Ogni pezzo è progettato e costruito uno alla volta, in faggio, abete, paulownia, plexiglas e ottone.</p>
-</section>
-
-<section class="wrap" id="realizzazioni">
-  <h2 class="hsec">Realizzazioni</h2>
-  <div class="hgrid" id="home"></div>
-</section>
-
-<section class="band contact" id="contatti">
-  <div class="wrap">
-    <h2>Informazioni e contatti</h2>
-    <p>Ogni pezzo è costruito uno alla volta. Se una realizzazione ti piace, scrivimi: ti racconto tempi, prezzo, acquisto e spedizione.</p>
-    <p class="mail">Mail: <a href="mailto:xpr240@gmail.com">xpr240@gmail.com</a></p>
-    <div class="cta"><button class="main" id="ask">Chiedi informazioni</button></div>
-    <div id="msg" role="status"></div>
-  </div>
-</section>
+<header>
+  <h1><span>Tensione,</span><span>equilibrio,</span><span>movimento</span></h1>
+  <p>Geometrie sospese e arte cinetica</p>
+</header>
+<ul class="opere"></ul>
+<a class="sito" href="realizzazioni.html">
+  <span><strong>Guarda tutte le realizzazioni</strong><small>effeconi.github.io/EffeConi</small></span>
+  <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 22h34M24 7l15 15-15 15"/></svg>
+</a>
 </main>
-
-<footer><div class="wrap">
-  <img class="logo" src="img/logo.png" alt="FC 2026">
-  <span>Oggetti progettati e costruiti a mano.</span>
-</div></footer>
-
-<script>window.PAGE='home';</script>
-<script src="site.js"></script>
+<script>
+{
+// foto, pagina, nome, forma del riquadro
+const OPERE=[
+ ['swinging','swinging','Swinging Stick','larga'],
+ ['concentrica','concentrica','Struttura concentrica',''],
+ ['tensegrity','tensegrity','Tensegrity Table','alta'],
+ ['iperboloide','iperboloide','Iperboloide geometrico','alta'],
+ ['hyperx','hyperx','Hyper-X Table','alta'],
+ ['quadrati','quadrati-spaziali','Quadrati spaziali',''],
+ ['quadro','quadro-cinetico','Quadro cinetico','larga'],
+ ['respiro','respiro-geometrico','Respiro Geometrico',''],
+ ['cubo','cubo-infinito','Cubo infinito',''],
+ ['trimaterica','trimaterica','Scultura trimaterica','']
+];
+document.querySelector('.opere').innerHTML=OPERE.map(([f,p,n,c])=>`<li class="${c}"><a href="${p}.html"><img src="img/locandina/${f}.jpg" alt=""><b>${n}</b></a></li>`).join('');
+// macchie di colore: colore, posizione (% da sinistra e dall'alto), spostamento, durata
+const COLORI=[['#ff7f66',8,6,'34vmax','22vmax',15],['#ffc53d',92,18,'-36vmax','26vmax',18],['#35cfc4',12,58,'38vmax','-20vmax',17],['#b184ff',88,64,'-34vmax','-26vmax',20],['#58a8ff',45,102,'24vmax','-34vmax',16],['#ff86bf',52,34,'-26vmax','24vmax',22]];
+// disegni leggeri delle opere
+const quadrati=[90,74,58,42,26,10].map((l,i)=>`<rect x="${50-l/2}" y="${50-l/2}" width="${l}" height="${l}" transform="rotate(${i*11} 50 50)"/>`).join('');
+const raggi=[0,60,120,180,240,300].map(a=>`<path d="M50 46 36 22H64Z" transform="rotate(${a} 50 50)"/>`).join('');
+const listelli=[0,1,2,3,4,5].map(i=>`<path d="M${15+i*14} 8 ${85-i*14} 92"/>`).join('');
+const DISEGNI={
+ quadrati,
+ respiro:`<path d="M50 2 92 26V74L50 98 8 74V26Z"/>${raggi}`,
+ iperboloide:`<path d="M12 8H88M12 92H88"/>${listelli}`,
+ swinging:'<path d="M15 80H85V94H15ZM40 80 58 34M28 62 88 8M46 80 34 30"/>',
+ cubo:'<path d="M50 4 90 27V73L50 96 10 73V27ZM10 27 50 50 90 27M50 50V96M50 18 78 34V66L50 82 22 66V34Z"/>',
+ tensegrity:'<path d="M18 94H82M18 8H82M30 94V52H56M70 8V62H44M50 52V62M20 8V94M80 8V94"/>'
+};
+// disegno, posizione, spostamento, durata
+const POSTI=[['quadrati',84,12,'-9vmin','12vmin',22],['respiro',14,30,'12vmin','-10vmin',26],['iperboloide',60,44,'-14vmin','9vmin',24],['swinging',20,70,'14vmin','8vmin',28],['cubo',88,70,'-12vmin','-14vmin',25],['tensegrity',46,88,'10vmin','-12vmin',30],['cubo',42,8,'12vmin','10vmin',27]];
+document.querySelector('.fondo').innerHTML=COLORI.map(([c,l,t,x,y,d])=>`<i style="left:${l}%;top:${t}%;background:radial-gradient(closest-side,${c},${c}b0 38%,${c}00);--x:${x};--y:${y};animation-duration:${d}s"></i>`).join('')
+ +POSTI.map(([n,l,t,x,y,d])=>`<svg viewBox="0 0 100 100" style="left:${l}%;top:${t}%;--x:${x};--y:${y};animation-duration:${d}s">${DISEGNI[n]}</svg>`).join('');
+// la stampa congela lo sfondo com'è in quel momento
+const congela=()=>{for(const e of document.querySelectorAll('.fondo>*')){
+ const b=e.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(e).transform);
+ e.style.setProperty('--pl',(b.left+b.width/2)/innerWidth*100+'%');
+ e.style.setProperty('--pt',(b.top+b.height/2)/innerHeight*100+'%');
+ e.style.setProperty('--pf',`matrix(${m.a},${m.b},${m.c},${m.d},0,0)`);
+}};
+congela();
+addEventListener('beforeprint',congela);
+}
+</script>
 </body>
 </html>
