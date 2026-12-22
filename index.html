@@ -8,40 +8,37 @@
 <meta name="keywords" content="sculture cinetiche, tensegrità, tavolino di design, strutture geometriche in legno, plexiglas, oggetti di design, fatto a mano">
 <style>
 @font-face{font-family:Archivo;src:url(font/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:only light;--fondo:#ffe3d3;--nero:#1a1430;--carta:#fff}
+:root{color-scheme:only light;--fondo:#fff8f3;--nero:#1a1430;--testo:#3b2483;--fascia:#6b6245;--carta:#fffbe6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--fondo);color:var(--nero);font:500 14px/1.2 Archivo,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--fondo);color:var(--testo);font:500 14px/1.2 Archivo,Arial,sans-serif;overflow-x:clip}
 main{position:relative;overflow:clip;max-width:760px;min-height:100svh;margin:auto;padding:18px 16px 0;display:flex;flex-direction:column}
 .fondo{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.fondo i{position:absolute;width:95vmax;height:95vmax;margin:-47vmax;border-radius:50%;animation:vaga 16s ease-in-out infinite alternate}
+.fondo i{position:absolute;width:95vmax;height:95vmax;margin:-47vmax;border-radius:50%;opacity:.5;animation:vaga 16s ease-in-out infinite alternate}
 @keyframes vaga{from{transform:translate(0,0) scale(1)}50%{transform:translate(var(--x),var(--y)) scale(1.2)}to{transform:translate(var(--y),calc(var(--x)*-1)) scale(.9)}}
 .fondo svg{position:absolute;width:clamp(120px,24vmin,230px);margin:-60px;fill:none;stroke:var(--nero);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.3;animation:nuota 30s ease-in-out infinite alternate}
 @keyframes nuota{from{transform:translate(0,0) rotate(-14deg)}to{transform:translate(var(--x),var(--y)) rotate(26deg)}}
-@keyframes sfuma{to{opacity:.45}}
+@keyframes sfuma{to{opacity:.25}}
 header,.opere,.sito{position:relative;z-index:1}
-h1{margin:0;font-size:min(15.2vw,112px);line-height:.88;font-weight:800;letter-spacing:-.035em}
-h1 span{display:block;width:max-content}
-h1 span:nth-child(2){margin-left:auto;margin-right:auto}
-h1 span:nth-child(3){margin-left:auto}
-header p{margin:14px 0 16px;font-size:clamp(17px,2.9vw,24px);font-weight:600}
+header{text-align:center}
+h1{display:inline-flex;gap:.24em;margin:0;font-size:min(5.9vw,56px);line-height:1.15;font-weight:800;letter-spacing:-.03em;white-space:nowrap;color:transparent;background:linear-gradient(90deg,#4320e0,#c4107a 52%,#e2440c);-webkit-background-clip:text;background-clip:text}
+header p{margin:4px 0 14px;font-size:clamp(17px,2.9vw,24px);font-weight:600}
 .opere{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
 .opere a{display:block;color:inherit;text-decoration:none}
 .opere img{display:block;width:100%;height:clamp(104px,27vw,205px);object-fit:cover}
 .opere .alta img{height:clamp(150px,40vw,300px)}
 .opere .larga{grid-column:span 2}
 .opere b{display:block;text-align:center;margin-top:5px;font-weight:600;font-size:clamp(13px,2.3vw,17px);line-height:1.1}
-.sito{position:sticky;z-index:2;bottom:0;margin:18px -16px 0;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:var(--nero);color:var(--carta);text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sito{position:sticky;z-index:2;bottom:0;margin:18px -16px 0;padding:14px 16px max(14px,env(safe-area-inset-bottom));background:var(--fascia);color:var(--carta);text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sito strong{display:block;font-size:clamp(20px,4vw,30px);font-weight:800;letter-spacing:-.015em}
 .sito small{display:block;margin-top:3px;font-size:clamp(14px,2.3vw,17px);font-weight:500}
 .sito svg{flex:none;width:44px;fill:none;stroke:var(--carta);stroke-width:5}
 a:focus-visible{outline:3px solid var(--nero);outline-offset:3px}
 .sito:focus-visible{outline-color:var(--carta);outline-offset:-6px}
 @media screen and (min-width:1000px) and (min-aspect-ratio:1/1){
- main{--w:min(94vw,calc((100svh - 222px)/.452));max-width:none;padding:22px 0 0;align-items:center}
+ main{--w:min(94vw,calc((100svh - 222px)/.422));max-width:none;padding:22px 0 0;align-items:center}
  header,.opere{width:var(--w)}
- h1{display:flex;justify-content:space-between;font-size:calc(var(--w)*.0665)}
- h1 span:nth-child(n){margin:0}
- header p{font-size:20px;margin:10px 0 12px}
+ h1{font-size:calc(var(--w)*.0335)}
+ header p{font-size:20px;margin:2px 0 12px}
  .opere{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}
  .opere img{height:auto;aspect-ratio:1.07}
  .opere .larga img{aspect-ratio:auto;height:calc((var(--w) - 50px)/6/1.07)}
@@ -59,23 +56,25 @@ a:focus-visible{outline:3px solid var(--nero);outline-offset:3px}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  html,body{height:297mm;overflow:hidden}
- main{width:210mm;max-width:none;height:297mm;min-height:0;padding:11mm 11mm 0;overflow:hidden;break-inside:avoid}
+ main{width:210mm;max-width:none;height:297mm;min-height:0;padding:14mm 11mm 0;overflow:hidden;break-inside:avoid}
  .fondo{position:absolute;width:210mm;height:297mm}
  .fondo i{width:260mm;height:260mm;margin:-130mm}
  .fondo :is(i,svg){animation:none;left:var(--pl)!important;top:var(--pt)!important;transform:var(--pf)}
  .fondo svg{width:46mm;margin:-23mm}
- h1{font-size:27mm}
- header p{font-size:6mm;margin:4mm 0 5mm}
- .opere{flex:1;min-height:0;grid-template:1fr 1.4fr 1fr/repeat(4,minmax(0,1fr));gap:3mm 2.5mm}
+ h1{font-size:12.4mm;background:none}
+ h1 span{color:#4320e0}
+ h1 span:nth-child(2){color:#c4107a}
+ h1 span:nth-child(3){color:#e2440c}
+ header p{font-size:6mm;margin:1mm 0 8mm}
+ .opere{flex:1;align-content:space-between;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm 2.5mm}
  .opere li:nth-child(6){order:1}
  .opere .alta{order:2}
  .opere li:nth-child(9){order:3}
  .opere li:is(:nth-child(7),:nth-child(8),:nth-child(10)){order:4}
- .opere li{min-height:0}
- .opere a{height:100%;display:flex;flex-direction:column}
- .opere img,.opere .alta img{flex:1;height:0;min-height:0}
+ .opere img{height:52mm}
+ .opere .alta img,.opere li:nth-child(9) img{height:75mm}
  .opere b{font-size:3.8mm;white-space:nowrap;margin-top:1.2mm}
- .sito{position:relative;margin:5mm -11mm 0;padding:5mm 11mm}
+ .sito{position:relative;margin:8mm -11mm 0;padding:5mm 11mm}
  .sito strong{font-size:8mm}
  .sito small{font-size:5mm}
 }
