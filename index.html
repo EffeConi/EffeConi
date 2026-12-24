@@ -18,6 +18,7 @@ main{position:relative;overflow:clip;max-width:760px;min-height:100svh;margin:au
 .fondo svg{position:absolute;width:clamp(120px,24vmin,230px);margin:-60px;fill:none;stroke:var(--nero);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.3;animation:nuota 30s ease-in-out infinite alternate}
 @keyframes nuota{from{transform:translate(0,0) rotate(-14deg)}to{transform:translate(var(--x),var(--y)) rotate(26deg)}}
 @keyframes sfuma{to{opacity:.25}}
+main>.fondo{display:none}
 header,.opere,.sito{position:relative;z-index:1}
 header{text-align:center}
 h1{max-width:8.2em;margin:0 auto;padding-bottom:.12em;font-size:min(13.4vw,98px);line-height:.9;font-weight:800;letter-spacing:-.03em;white-space:nowrap;color:transparent;background:linear-gradient(90deg,#4320e0,#c4107a 52%,#e2440c);-webkit-background-clip:text;background-clip:text}
@@ -37,22 +38,27 @@ header p{margin:4px 0 14px;font-size:clamp(17px,2.9vw,24px);font-weight:600}
 .sito svg{flex:none;width:44px;fill:none;stroke:var(--carta);stroke-width:5}
 a:focus-visible{outline:3px solid var(--nero);outline-offset:3px}
 .sito:focus-visible{outline-color:var(--carta);outline-offset:-6px}
+/* computer: foglio verticale al centro come il PDF, sfondo più chiaro ai lati. --u = 1 mm del foglio A4 */
 @media screen and (min-width:1000px) and (min-aspect-ratio:1/1){
- main{--w:min(94vw,calc((100svh - 164px - 21svh)/.422));max-width:none;padding:22px 0 0;align-items:center}
- header,.opere{width:var(--w)}
- h1{max-width:11em;font-size:7.4svh}
- header p{font-size:20px;margin:2px 0 12px}
- .opere{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}
- .opere img{height:auto;aspect-ratio:1.07}
- .opere .larga img{aspect-ratio:auto;height:calc((var(--w) - 50px)/6/1.07)}
- .opere .alta img,.opere li:nth-child(9) img{height:auto;aspect-ratio:.74}
- .opere li:nth-child(7) img{height:calc((var(--w) - 50px)/6/.74)}
- .opere .alta{order:1}
- .opere li:nth-child(9){order:2}
- .opere li:nth-child(7){order:3}
- .opere b{font-size:clamp(12px,calc(var(--w)*.0132),15px);white-space:nowrap}
- .sito{position:relative;align-self:stretch;margin:auto 0 0;padding:14px calc((100% - var(--w))/2)}
- .sito strong{font-size:26px}
+ :root{--u:calc(min(1240px,65vw)/210)}
+ body>.fondo{opacity:.55}
+ main{z-index:1;width:calc(var(--u)*210);max-width:none;min-height:calc(var(--u)*297);padding:calc(var(--u)*11) calc(var(--u)*11) 0;overflow:hidden;background:var(--fondo);box-shadow:0 0 50px #2a1a4a55}
+ main>.fondo{display:block;position:absolute}
+ main>.fondo i{width:calc(var(--u)*260);height:calc(var(--u)*260);margin:calc(var(--u)*-130)}
+ main>.fondo svg{width:calc(var(--u)*46);margin:calc(var(--u)*-23)}
+ h1{max-width:none;font-size:calc(var(--u)*24)}
+ header p{font-size:calc(var(--u)*6);margin:0 0 calc(var(--u)*5)}
+ .opere{flex:1;align-content:space-between;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*3) calc(var(--u)*2.5)}
+ .opere li:nth-child(6){order:1}
+ .opere .alta{order:2}
+ .opere li:nth-child(9){order:3}
+ .opere li:is(:nth-child(7),:nth-child(8),:nth-child(10)){order:4}
+ .opere img{height:calc(var(--u)*41)}
+ .opere .alta img,.opere li:nth-child(9) img{height:calc(var(--u)*61)}
+ .opere b{font-size:calc(var(--u)*3.8);margin-top:calc(var(--u)*1.2);white-space:nowrap}
+ .sito{position:relative;margin:calc(var(--u)*6) calc(var(--u)*-11) 0;padding:calc(var(--u)*5) calc(var(--u)*11)}
+ .sito strong{font-size:calc(var(--u)*8)}
+ .sito small{font-size:calc(var(--u)*5)}
 }
 @media(prefers-reduced-motion:reduce){.fondo svg{animation:none}.fondo i{animation-name:sfuma}}
 @page{size:A4 portrait;margin:0}
@@ -86,6 +92,7 @@ a:focus-visible{outline:3px solid var(--nero);outline-offset:3px}
 <body>
 <div class="fondo" aria-hidden="true"></div>
 <main>
+<div class="fondo" aria-hidden="true"></div>
 <header>
   <h1><span>Tensione,</span><span>equilibrio,</span><span>movimento</span></h1>
   <p>Geometrie sospese e arte cinetica</p>
@@ -128,8 +135,9 @@ const DISEGNI={
 };
 // disegno, posizione, spostamento, durata
 const POSTI=[['quadrati',84,12,'-9vmin','12vmin',22],['respiro',14,30,'12vmin','-10vmin',26],['iperboloide',60,44,'-14vmin','9vmin',24],['swinging',20,70,'14vmin','8vmin',28],['cubo',88,70,'-12vmin','-14vmin',25],['tensegrity',46,88,'10vmin','-12vmin',30],['cubo',42,8,'12vmin','10vmin',27]];
-document.querySelector('.fondo').innerHTML=COLORI.map(([c,l,t,x,y,d])=>`<i style="left:${l}%;top:${t}%;background:radial-gradient(closest-side,${c},${c}b0 38%,${c}00);--x:${x};--y:${y};animation-duration:${d}s"></i>`).join('')
+const sfondo=COLORI.map(([c,l,t,x,y,d])=>`<i style="left:${l}%;top:${t}%;background:radial-gradient(closest-side,${c},${c}b0 38%,${c}00);--x:${x};--y:${y};animation-duration:${d}s"></i>`).join('')
  +POSTI.map(([n,l,t,x,y,d])=>`<svg viewBox="0 0 100 100" style="left:${l}%;top:${t}%;--x:${x};--y:${y};animation-duration:${d}s">${DISEGNI[n]}</svg>`).join('');
+for(const f of document.querySelectorAll('.fondo'))f.innerHTML=sfondo;
 // la stampa congela lo sfondo com'è in quel momento
 const congela=()=>{for(const e of document.querySelectorAll('.fondo>*')){
  const b=e.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(e).transform);
